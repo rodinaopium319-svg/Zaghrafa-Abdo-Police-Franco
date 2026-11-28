@@ -29,6 +29,7 @@ namespace AbDoFranco
             foreach (char c in Franco.AllLetters) _items.Add(new MapItem { Letter = c.ToString() });
             MapList.ItemsSource = _items;
             StartupChk.IsChecked = Franco.StartWithWindows;
+            SmartChk0.IsChecked = Franco.SmartFranco;
             DictChk.IsChecked = Franco.UseDictionary;
             AutoAChk.IsChecked = Franco.AutoA;
             SmartChk.IsChecked = Franco.SmartVowels;
@@ -82,6 +83,7 @@ namespace AbDoFranco
         private void Opt_Click(object sender, RoutedEventArgs e)
         {
             Franco.StartWithWindows = StartupChk.IsChecked == true;
+            Franco.SmartFranco = SmartChk0.IsChecked == true;
             Franco.UseDictionary = DictChk.IsChecked == true;
             Franco.AutoA = AutoAChk.IsChecked == true;
             Franco.SmartVowels = SmartChk.IsChecked == true;
