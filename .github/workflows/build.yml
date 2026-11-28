@@ -19,6 +19,14 @@ jobs:
         with:
           name: ZaghrafaAbdoPolice
           path: out/ZaghrafaAbdoPolice.exe
+      - name: Selftest
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $p = Start-Process out\ZaghrafaAbdoPolice.exe -ArgumentList "--selftest" -PassThru
+          Start-Sleep -Seconds 12
+          Get-Content (Join-Path $env:APPDATA "AbDoFranco\selftest.txt")
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
       - name: Smoke test
         shell: pwsh
         continue-on-error: true
