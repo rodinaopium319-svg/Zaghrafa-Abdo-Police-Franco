@@ -37,6 +37,24 @@ namespace AbDoFranco
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            if (e.Args.Length > 0 && e.Args[0] == "--selftest")
+            {
+                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AbDoFranco");
+                Directory.CreateDirectory(dir);
+                System.Text.StringBuilder sb = new System.Text.StringBuilder();
+                foreach (string r in new string[] { "Assets/bg.jpg", "Assets/face.png", "Assets/icon.ico", "Assets/photo.jpg" })
+                {
+                    try
+                    {
+                        var f = System.Windows.Media.Imaging.BitmapFrame.Create(new Uri("pack://application:,,,/" + r, UriKind.Absolute));
+                        sb.AppendLine("OK " + r + " " + f.PixelWidth + "x" + f.PixelHeight);
+                    }
+                    catch (Exception ex) { sb.AppendLine("FAIL " + r + " " + ex.Message); }
+                }
+                File.WriteAllText(Path.Combine(dir, "selftest.txt"), sb.ToString());
+                Shutdown();
+                return;
+            }
             bool created;
             _mutex = new Mutex(true, "AbDoFrancoConverter_SingleInstance", out created);
             if (!created)
