@@ -15,5 +15,6 @@
     <Resource Include="Assets\face.png" />
     <Resource Include="Assets\icon.ico" />
     <Resource Include="Assets\bg.jpg" />
+    <Resource Include="Fonts\*.ttf" />
   </ItemGroup>
 </Project>
