@@ -29,6 +29,7 @@ namespace AbDoFranco
         public static bool SmartVowels = true;
         public static bool AutoA = true;
         public static bool UseDictionary = true;
+        public static bool SmartFranco = true;
         public static bool Enabled = true;
         public static bool StartWithWindows = false;
 
@@ -60,6 +61,7 @@ namespace AbDoFranco
             public bool SmartVowels { get; set; }
             public bool AutoA { get; set; }
             public bool UseDictionary { get; set; }
+            public bool SmartFranco { get; set; }
             public Dictionary<string, string> Map { get; set; }
         }
 
@@ -69,7 +71,7 @@ namespace AbDoFranco
             {
                 SettingsData d = new SettingsData();
                 d.Enabled = Enabled; d.StartWithWindows = StartWithWindows; d.SmartVowels = SmartVowels;
-                d.AutoA = AutoA; d.UseDictionary = UseDictionary;
+                d.AutoA = AutoA; d.UseDictionary = UseDictionary; d.SmartFranco = SmartFranco;
                 d.Map = new Dictionary<string, string>();
                 foreach (var kv in Map) d.Map[kv.Key.ToString()] = kv.Value;
                 System.IO.File.WriteAllText(SettingsPath, System.Text.Json.JsonSerializer.Serialize(d));
@@ -85,7 +87,7 @@ namespace AbDoFranco
                 SettingsData d = System.Text.Json.JsonSerializer.Deserialize<SettingsData>(System.IO.File.ReadAllText(SettingsPath));
                 if (d == null) return;
                 Enabled = d.Enabled; StartWithWindows = d.StartWithWindows; SmartVowels = d.SmartVowels;
-                AutoA = d.AutoA; UseDictionary = d.UseDictionary;
+                AutoA = d.AutoA; UseDictionary = d.UseDictionary; SmartFranco = d.SmartFranco;
                 if (d.Map != null)
                     foreach (var kv in d.Map)
                         if (kv.Key.Length == 1 && Map.ContainsKey(kv.Key[0])) Map[kv.Key[0]] = kv.Value ?? "";
@@ -121,6 +123,17 @@ namespace AbDoFranco
         public static string ConvertWord(string word)
         {
             if (string.IsNullOrEmpty(word)) return word;
+            if (!SmartFranco)
+            {
+                // generic mode: every letter is replaced by whatever the user typed for it (any text)
+                StringBuilder g = new StringBuilder();
+                foreach (char c in word)
+                {
+                    string r;
+                    if (Map.TryGetValue(c, out r)) g.Append(r); else g.Append(c);
+                }
+                return g.ToString();
+            }
             StringBuilder clean = new StringBuilder();
             foreach (char c in word) if (!IsMark(c)) clean.Append(c);
             string w = clean.ToString();
