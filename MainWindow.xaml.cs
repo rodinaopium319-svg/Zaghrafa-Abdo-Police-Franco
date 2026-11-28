@@ -46,7 +46,11 @@ namespace AbDoFranco
         private void BuildTray()
         {
             _tray = new System.Windows.Forms.NotifyIcon();
-            try { _tray.Icon = new System.Drawing.Icon(Application.GetResourceStream(new Uri("pack://application:,,,/Assets/icon.ico")).Stream); }
+            try
+            {
+                using (System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(Application.GetResourceStream(new Uri("pack://application:,,,/Assets/face.png")).Stream))
+                    _tray.Icon = System.Drawing.Icon.FromHandle(bmp.GetHicon());
+            }
             catch { _tray.Icon = System.Drawing.SystemIcons.Application; }
             _tray.Text = "Zaghrafa Abdo police";
             _tray.Visible = true;
