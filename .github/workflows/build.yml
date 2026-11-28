@@ -19,3 +19,10 @@ jobs:
         with:
           name: ZaghrafaAbdoPolice
           path: out/ZaghrafaAbdoPolice.exe
+      - name: Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest out/ZaghrafaAbdoPolice.exe --title "Zaghrafa Abdo police" --notes "Windows tray app: instant Arabic to Franco converter."
