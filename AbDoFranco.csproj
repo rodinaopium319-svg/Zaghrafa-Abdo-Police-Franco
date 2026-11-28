@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>ZaghrafaAbdoPolice</AssemblyName>
+    <RootNamespace>AbDoFranco</RootNamespace>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\photo.jpg" />
+    <Resource Include="Assets\face.png" />
+    <Resource Include="Assets\icon.ico" />
+    <Resource Include="Assets\bg.jpg" />
+  </ItemGroup>
+</Project>
