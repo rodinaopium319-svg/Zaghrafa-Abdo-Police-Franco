@@ -1,7 +1,7 @@
 <Window x:Class="AbDoFranco.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Zaghrafa Abdo police" Width="520" Height="780" MinWidth="460" MinHeight="600"
+        Title="Zaghrafa Abdo police" Width="1180" Height="780" MinWidth="1000" MinHeight="700"
         WindowStartupLocation="CenterScreen" Icon="Assets/icon.ico" FontFamily="Segoe UI"
         FlowDirection="RightToLeft">
     <Window.Resources>
@@ -27,9 +27,8 @@
         <ImageBrush ImageSource="Assets/bg.jpg" Stretch="UniformToFill"/>
     </Grid.Background>
     <Rectangle Fill="#8C04060C"/>
-    <Grid Margin="20">
+    <Grid Margin="24">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -37,73 +36,79 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" HorizontalAlignment="Center">
-            <Grid Width="116" Height="116" HorizontalAlignment="Center">
-                <Ellipse Width="116" Height="116" Stroke="#B9C4FF" StrokeThickness="3">
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Width="92" Height="92">
+                <Ellipse Stroke="#B9C4FF" StrokeThickness="2">
                     <Ellipse.Effect><DropShadowEffect Color="#B9C4FF" BlurRadius="16" ShadowDepth="0" Opacity="0.5"/></Ellipse.Effect>
                 </Ellipse>
-                <Ellipse Width="106" Height="106">
-                    <Ellipse.Fill><ImageBrush ImageSource="Assets/face.png" Stretch="UniformToFill"/></Ellipse.Fill>
-                </Ellipse>
+                <Ellipse Margin="5"><Ellipse.Fill><ImageBrush ImageSource="Assets/face.png" Stretch="UniformToFill"/></Ellipse.Fill></Ellipse>
             </Grid>
-            <TextBlock Text="Zaghrafa Abdo police" FontSize="30" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,10,0,0" FlowDirection="LeftToRight">
-                <TextBlock.Foreground>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                        <GradientStop Color="#B9C4FF" Offset="0"/>
-                        <GradientStop Color="#FFFFFF" Offset="0.55"/>
-                        <GradientStop Color="#9FB0FF" Offset="1"/>
-                    </LinearGradientBrush>
-                </TextBlock.Foreground>
-                <TextBlock.Effect><DropShadowEffect Color="#000000" BlurRadius="12" ShadowDepth="1" Opacity="0.8"/></TextBlock.Effect>
-            </TextBlock>
-            <TextBlock Text="بتكتب عربي، بيتحول فرانكو فورا" FontSize="13" Foreground="#8FA0B8" HorizontalAlignment="Center" Margin="0,2,0,0"/>
-        </StackPanel>
-
-        <Button x:Name="ToggleBtn" Grid.Row="1" Margin="0,18,0,0" Height="56" FontSize="20" FontWeight="Bold"
-                Style="{StaticResource Btn}" Click="ToggleBtn_Click" Content="شغال ✓"/>
-
-        <Border Grid.Row="2" Margin="0,14,0,0" Background="#8C000000" BorderBrush="{StaticResource Line}"
-                BorderThickness="1" CornerRadius="10" Padding="14">
-            <StackPanel>
-                <TextBlock Text="جرّب هنا" Foreground="#8FA0B8" Margin="0,0,0,6"/>
-                <TextBox x:Name="TestBox" Height="34" FontSize="16" Background="#66000000" Foreground="White"
-                         BorderBrush="{StaticResource Line}" CaretBrush="White" VerticalContentAlignment="Center"/>
-                <TextBlock x:Name="LastText" Text="آخر تحويل: -" Foreground="{StaticResource Accent}" Margin="0,8,0,0"/>
-                <CheckBox x:Name="StartupChk" Content="شغّل البرنامج مع ويندوز" Margin="0,10,0,0" Click="Opt_Click"/>
-                <CheckBox x:Name="DictChk" Content="استخدم قاموس الكلمات الشائعة (بحبك = ba7bk)" Click="Opt_Click"/>
-                <CheckBox x:Name="AutoAChk" Content="ضيف حرف a تلقائي بين الحروف" Click="Opt_Click"/>
-                <CheckBox x:Name="SmartChk" Content="و و ي يتحولوا o و i لما تكون حرف مد" Click="Opt_Click"/>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0">
+                <TextBlock Text="Zaghrafa Abdo police" FontSize="32" FontWeight="Bold" HorizontalAlignment="Right" FlowDirection="LeftToRight" Foreground="White">
+                    <TextBlock.Effect><DropShadowEffect Color="#000000" BlurRadius="12" ShadowDepth="1" Opacity="0.8"/></TextBlock.Effect>
+                </TextBlock>
+                <TextBlock Text="بتكتب عربي، بيتحول فورا للي انت عايزه" FontSize="13" Foreground="#A8B4CC" HorizontalAlignment="Right"/>
             </StackPanel>
+            <Button x:Name="ToggleBtn" Grid.Column="2" Height="56" FontSize="18" FontWeight="Bold"
+                    Style="{StaticResource Btn}" Click="ToggleBtn_Click" Content="شغال ✓"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="#8C000000" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="10" Padding="14">
+                <StackPanel>
+                    <TextBlock Text="جرّب هنا" Foreground="#A8B4CC" Margin="0,0,0,6"/>
+                    <TextBox x:Name="TestBox" Height="34" FontSize="16" Background="#66000000" Foreground="White"
+                             BorderBrush="#33FFFFFF" CaretBrush="White" VerticalContentAlignment="Center"/>
+                    <TextBlock x:Name="LastText" Text="آخر تحويل: -" Foreground="#B9C4FF" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Background="#8C000000" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="10" Padding="14">
+                <UniformGrid Columns="2">
+                    <CheckBox x:Name="SmartChk0" Content="وضع الفرانكو الذكي (قاموس + a تلقائي)" Click="Opt_Click"/>
+                    <CheckBox x:Name="StartupChk" Content="شغّل البرنامج مع ويندوز" Click="Opt_Click"/>
+                    <CheckBox x:Name="DictChk" Content="قاموس الكلمات الشائعة" Click="Opt_Click"/>
+                    <CheckBox x:Name="AutoAChk" Content="ضيف a تلقائي" Click="Opt_Click"/>
+                    <CheckBox x:Name="SmartChk" Content="و و ي يبقوا o و i" Click="Opt_Click"/>
+                </UniformGrid>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Margin="0,16,0,6" Text="الحروف: اكتب قدام كل حرف أي حاجة عايزها (فرانكو، عربي مزخرف، رموز). خانة فاضية = الحرف يتمسح." Foreground="#C9D3E3" FontWeight="SemiBold"/>
+
+        <Border Grid.Row="3" Background="#8C000000" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="10" Padding="8">
+            <ItemsControl x:Name="MapList" VerticalAlignment="Center">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Columns="8"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="4" Padding="8,6" Background="#66000000" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8">
+                            <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding Letter}" FontSize="26" Foreground="White" Width="36" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Text="➜" FontSize="18" Foreground="#B9C4FF" Margin="4,0" VerticalAlignment="Center"/>
+                                <TextBox Text="{Binding Franco, UpdateSourceTrigger=PropertyChanged}" Width="72" FontSize="17" MaxLength="16"
+                                         Background="#66000000" Foreground="White" BorderBrush="#B9C4FF" CaretBrush="White"
+                                         TextAlignment="Center" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </Border>
 
-        <TextBlock Grid.Row="3" Margin="0,16,0,6" Text="الحروف: اكتب الفرانكو اللي عايزه قدام كل حرف" Foreground="#C9D3E3" FontWeight="SemiBold"/>
-
-        <Border Grid.Row="4" Background="#8C000000" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10">
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="8">
-                <ItemsControl x:Name="MapList">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border Margin="4" Padding="8,6" Background="#66000000" BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8" Width="136">
-                                <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight" HorizontalAlignment="Center">
-                                    <TextBlock Text="{Binding Letter}" FontSize="24" Foreground="White" Width="34" TextAlignment="Center" VerticalAlignment="Center"/>
-                                    <TextBlock Text="➜" FontSize="18" Foreground="#B9C4FF" Margin="4,0" VerticalAlignment="Center"/>
-                                    <TextBox Text="{Binding Franco, UpdateSourceTrigger=PropertyChanged}" Width="52" FontSize="16" MaxLength="6"
-                                             Background="#66000000" Foreground="White" BorderBrush="#B9C4FF" CaretBrush="White"
-                                             TextAlignment="Center" VerticalContentAlignment="Center"/>
-                                </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
-        </Border>
-
-        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
-            <Button Content="حفظ" Style="{StaticResource Btn}" Width="120" Margin="6,0" Click="Save_Click"/>
-            <Button Content="رجوع للافتراضي" Style="{StaticResource Btn}" Width="150" Margin="6,0" Click="Reset_Click"/>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,14,0,0">
+            <Button Content="حفظ" Style="{StaticResource Btn}" Width="140" Margin="6,0" Click="Save_Click"/>
+            <Button Content="رجوع للافتراضي" Style="{StaticResource Btn}" Width="170" Margin="6,0" Click="Reset_Click"/>
         </StackPanel>
     </Grid>
     </Grid>
